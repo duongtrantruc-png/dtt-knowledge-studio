@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Skill Manager · DTT Knowledge Studio</title>
+  <link rel="icon" href="/skills/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/skills/style.css">
+  <script type="module" src="/skills/app.js"></script>
+</head>
+<body>
+  <!-- P6 direction: Operate. One catalog, one review, one explicit action. Existing Node gateway;
+  no incumbent frontend is replaced. White work surface, navy type, teal actions and native controls.
+  First viewport: clear title, governance notice, compact counts, seven consumers, filtered catalog.
+  Mobile detail uses separate review/runtime/audit tabs. High-significance actions use a native dialog.
+  Founder authority and all status values come from SkillHub. No visual claim grants authority. -->
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <header class="header">
+    <div><a class="brand" href="/skills">DTT Knowledge Studio</a><h1 lang="en">Skill Manager</h1></div>
+    <button id="refresh" type="button">Làm mới</button>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="infrastructure" class="notice" role="status" lang="en">Trusted Founder verifier: checking · Durable state: checking</div>
+    <div id="notice" class="notice" role="status">Đang tải catalog từ bộ quản lý chung…</div>
+    <div id="error" class="error" role="alert" hidden></div>
+    <form id="login" class="login" hidden>
+      <label for="gateway-token">Token truy cập gateway</label>
+      <input id="gateway-token" type="password" autocomplete="off" required>
+      <p>Gateway yêu cầu token hiện có. Token chỉ dùng trong tab này; quyền Founder được xác minh riêng.</p>
+      <button type="submit">Kết nối</button>
+    </form>
+    <div id="loading" class="loading" aria-hidden="true"><div></div><div></div><div></div></div>
+    <div id="workspace" hidden>
+      <nav class="navigation" aria-label="Skill Manager"><a href="#catalog" id="catalog-nav">Catalog</a><a href="#audit" id="audit-nav">Nhật ký</a></nav>
+      <section id="catalog-view">
+        <h2 class="sr-only">Tổng quan catalog</h2>
+        <dl id="summary" class="summary"></dl>
+        <section class="coverage" aria-labelledby="coverage-heading">
+          <div class="section-heading"><h2 id="coverage-heading">Consumer coverage</h2><span>Binding module cục bộ</span></div>
+          <ul id="consumers"></ul>
+        </section>
+        <section aria-labelledby="catalog-heading">
+          <div class="section-heading"><h2 id="catalog-heading">Catalog</h2><span id="result-count"></span></div>
+          <details id="filter-disclosure" class="filters">
+            <summary>Bộ lọc</summary>
+            <div class="filter-grid">
+              <label>Consumer<select id="target-filter"><option value="">Tất cả</option></select></label>
+              <label>Lifecycle<select id="lifecycle-filter"><option value="">Tất cả</option><option>DISCOVERED</option><option>SCANNED</option><option>VERIFIED</option><option>FOUNDER_APPROVED</option><option>ACTIVE</option></select></label>
+              <label>Rủi ro<select id="risk-filter"><option value="">Tất cả</option><option>LOW</option><option>MEDIUM</option><option>HIGH</option></select></label>
+              <label>Readiness<select id="readiness-filter"><option value="">Tất cả</option><option>AVAILABLE</option><option>UNAVAILABLE</option></select></label>
+            </div>
+          </details>
+          <ul id="catalog" class="catalog"></ul>
+          <div id="empty" class="empty" hidden><p>Không có candidate khớp bộ lọc.</p><button id="clear-filters">Xóa bộ lọc</button></div>
+        </section>
+      </section>
+      <section id="detail-view" hidden aria-labelledby="detail-title">
+        <a href="#catalog" class="back">Về catalog</a>
+        <div id="detail-heading"></div>
+        <div id="governance" class="governance"></div>
+        <div id="actions" class="actions" aria-label="Thao tác governance"></div>
+        <p id="action-reason" class="action-reason"></p>
+        <nav class="detail-tabs" aria-label="Thông tin candidate"><button data-panel="review" aria-pressed="true">Review</button><button data-panel="runtime" aria-pressed="false">Runtime & routing</button><button data-panel="history" aria-pressed="false">Nhật ký</button></nav>
+        <div id="review-panel"></div><div id="runtime-panel" hidden></div><div id="history-panel" hidden></div>
+      </section>
+      <section id="audit-view" hidden aria-labelledby="audit-heading"><h2 id="audit-heading">Nhật ký governance</h2><p>Các sự kiện thực từ SkillHub trong phiên gateway hiện tại.</p><div id="audit-list"></div></section>
+      <footer>Trạng thái thuộc phiên gateway hiện tại. Khởi động lại tạo catalog DISCOVERED mới; không tự khôi phục quyền kích hoạt.</footer>
+    </div>
+  </main>
+  <dialog id="confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-note">
+    <h2 id="confirmation-title" lang="en"></h2><p id="confirmation-note"></p><dl id="confirmation-fields" class="fields"></dl>
+    <form id="confirmation-form">
+      <label class="confirm-check"><input id="confirm-check" type="checkbox" required> Tôi xác nhận thao tác trên đúng phiên bản và provenance đã xem.</label>
+      <div class="actions"><button type="button" id="cancel-confirm">Hủy</button><button type="submit" id="submit-confirm" class="primary" disabled>Xác nhận</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

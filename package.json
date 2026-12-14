@@ -1,0 +1,20 @@
+{
+  "name": "dtt-knowledge-studio",
+  "version": "0.3.0",
+  "type": "module",
+  "description": "Knowledge engine foundation with replaceable provider adapters, permission boundaries, and provenance-aware retrieval.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build --silent && node --test --test-concurrency=1 tests/*.test.mjs",
+    "gateway:start": "npm run build --silent && node scripts/knowledge-gateway.mjs",
+    "embedding:start": "node scripts/embedding-service.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.0"
+  },
+  "license": "MIT"
+}
